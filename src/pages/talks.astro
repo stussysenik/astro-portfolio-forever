@@ -1,0 +1,23 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base activePath="/talks" title="Talks · Stüssy Senik">
+  <h1 class="page-title mb4">Talks</h1>
+  <div class="work-list">
+    <div class="work-row" style="cursor:default">
+      <span class="work-row__title">26' season</span>
+      <a href="#" class="chip-link" style="text-decoration:none">info ↗</a>
+    </div>
+  </div>
+  <p class="f6 mt4" style="color:var(--text-muted)">More coming soon.</p>
+</Base>
+
+<style is:global>
+  .page-title { font-size:1.25rem; font-weight:600; }
+  .work-list { display:flex; flex-direction:column; }
+  .work-row { display:flex; align-items:center; justify-content:space-between; padding:.75rem; border-bottom:1px solid var(--keyline); }
+  .work-row__title { }
+  .chip-link { font-size:.875rem; padding:.25rem .5rem; border:1px solid var(--keyline); border-radius:2px; color:var(--text-subtle); }
+  .mb4 { margin-bottom:2rem; } .mt4 { margin-top:2rem; } .f6 { font-size:.875rem; }
+</style>

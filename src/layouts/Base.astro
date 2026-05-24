@@ -1,0 +1,114 @@
+---
+import { ClientRouter } from "astro:transitions";
+import Sidebar from "../components/Sidebar.svelte";
+import MobileNav from "../components/MobileNav.svelte";
+import ThemeToggle from "../components/ThemeToggle.svelte";
+import FontToggle from "../components/FontToggle.svelte";
+import { profile } from "../lib/site";
+
+interface Props {
+  title?: string;
+  description?: string;
+  activePath?: string;
+}
+
+const { title = profile.name, description = profile.shortBio, activePath = "/" } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" data-theme="minimal" data-font="public">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <ClientRouter />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0e0e0c" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <style is:global>
+      :root {
+        --keyline: color-mix(in srgb, currentColor 12%, transparent);
+        --keyline-strong: color-mix(in srgb, currentColor 22%, transparent);
+        --text: #1a1a18;
+        --text-subtle: color-mix(in srgb, #1a1a18 62%, transparent);
+        --text-muted: color-mix(in srgb, #1a1a18 44%, transparent);
+        --bg: #fff;
+        --green: #00ff00;
+        --sidebar-w: 256px;
+      }
+      [data-theme="terminal"], [data-theme="darkroom"] {
+        --text: #f4f4f2;
+        --text-subtle: rgba(244,244,242,.62);
+        --text-muted: rgba(244,244,242,.44);
+        --bg: #0e0e0c;
+        color-scheme: dark;
+      }
+      [data-theme="bw"] { --text: #000; --text-subtle: #555; --text-muted: #999; --bg: #fff; }
+      *,*::before,*::after { margin:0; padding:0; box-sizing:border-box; }
+      html { font-size:16px; -webkit-text-size-adjust:100%; }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+        font-size:.875rem; line-height:1.6;
+        color:var(--text); background:var(--bg);
+        -webkit-font-smoothing:antialiased;
+        padding-bottom:env(safe-area-inset-bottom);
+      }
+      [data-font="mono"] body { font-family:"JetBrains Mono","SF Mono",monospace !important; }
+      [data-font="serif"] body { font-family:"Crimson Pro","Times New Roman",serif !important; }
+      a { color:var(--text); text-decoration:none; }
+      a:hover { opacity:.7; }
+      img,svg { max-width:100%; display:block; }
+      .shell { display:grid; grid-template-columns:var(--sidebar-w) 1fr; min-height:100svh; }
+      .main { display:flex; flex-direction:column; min-width:0; }
+      .main-content { flex:1; padding:2rem; max-width:48rem; }
+      .footer {
+        display:flex; align-items:center; justify-content:space-between;
+        padding:.75rem 1rem; padding-bottom:calc(.75rem + env(safe-area-inset-bottom, 0px));
+        border-top:1px solid var(--keyline); font-size:.75rem; color:var(--text-subtle);
+      }
+      @media (width < 64rem) {
+        .shell { grid-template-columns:1fr; }
+        .sidebar { display:none; }
+        .main-content { padding:1rem; padding-bottom:4rem; }
+        .footer { flex-direction:column; gap:.5rem; padding-bottom:calc(4rem + env(safe-area-inset-bottom)); }
+      }
+      @media (width >= 64rem) {
+        body { padding-bottom:0; }
+      }
+      ::view-transition-old(root),::view-transition-new(root) { animation:none; mix-blend-mode:normal; }
+    </style>
+  </head>
+  <body>
+    <script is:inline>
+      (function(){var t=localStorage.getItem("theme")||"minimal",f=localStorage.getItem("preferred-font")||"public";document.documentElement.dataset.theme=t;document.documentElement.dataset.font=f;var b=document.body;b.dataset.theme=t;b.dataset.font=f})();
+    </script>
+
+    <div class="shell">
+      <Sidebar client:load activePath={activePath} />
+      <MobileNav client:load activePath={activePath} />
+
+      <main class="main">
+        <div class="main-content">
+          <slot />
+        </div>
+
+        <footer class="footer">
+          <div class="flex items-center gap3" style="flex-wrap:wrap">
+            <span>Edition {profile.edition} · {new Date().getFullYear()}</span>
+            <span class="mobile-hidden" style="color:var(--text-muted)">{activePath}</span>
+            <span class="flex items-center gap1">
+              <span class="status-dot"></span>
+              available
+            </span>
+          </div>
+          <div class="flex items-center gap2">
+            <ThemeToggle client:load />
+            <FontToggle client:load />
+            <span style="color:var(--text-muted);cursor:default">♥</span>
+          </div>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>

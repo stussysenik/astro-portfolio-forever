@@ -1,0 +1,25 @@
+{
+  "name": "astro-portfolio-forever",
+  "type": "module",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^5.7.0",
+    "@astrojs/svelte": "^7.0.0",
+    "@astrojs/check": "^0.9.0",
+    "svelte": "^5.25.0",
+    "unocss": "^66.0.0",
+    "@unocss/astro": "^66.0.0",
+    "@unocss/preset-uno": "^66.0.0",
+    "@unocss/preset-typography": "^66.0.0",
+    "xstate": "^5.19.0",
+    "effect": "^3.14.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^3.2.0"
+  }
+}

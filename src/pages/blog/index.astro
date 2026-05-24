@@ -1,0 +1,40 @@
+---
+import Base from "../../layouts/Base.astro";
+import { pipeContent, getPosts } from "../../services/content";
+
+const posts = await pipeContent(getPosts);
+---
+
+<Base activePath="/blog" title="Blog · Stüssy Senik">
+  <h1 class="page-title mb4">Blog</h1>
+  <div class="work-list">
+    {posts.map((post) => (
+      <a href={`/blog/${post.slug}`} class="work-row">
+        <div class="work-row__left">
+          <span class="work-row__title">{post.title}</span>
+          <span class="work-row__date" style="margin-top:.125rem">{post.publishedAt} · {post.excerpt}</span>
+        </div>
+        {post.tags?.length ? (
+          <div class="flex gap1" style="flex-shrink:0">
+            {post.tags.map((tag: string) => (
+              <span class="tag-chip">{tag}</span>
+            ))}
+          </div>
+        ) : null}
+      </a>
+    ))}
+  </div>
+</Base>
+
+<style is:global>
+  .page-title { font-size:1.25rem; font-weight:600; }
+  .work-list { display:flex; flex-direction:column; }
+  .work-row { display:flex; align-items:center; justify-content:space-between; padding:.75rem; border-bottom:1px solid var(--keyline); gap:1rem; text-decoration:none; transition:background .15s; }
+  .work-row:hover { background:color-mix(in srgb, currentColor 4%, transparent); }
+  .work-row__left { min-width:0; }
+  .work-row__title { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .work-row__date { display:block; font-size:.875rem; color:var(--text-muted); }
+  .tag-chip { padding:.125rem .375rem; border:1px solid var(--keyline); border-radius:2px; font-size:.75rem; color:var(--text-muted); }
+  .gap1 { gap:.25rem; }
+  @media (width < 40rem) { .work-row { flex-direction:column; align-items:flex-start; gap:.25rem; } }
+</style>
